@@ -285,6 +285,15 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:2.5px solid var(
 .programme__discussion{background:rgba(242,166,59,.09);margin:0 -.6rem;padding-inline:.6rem;border-radius:8px;}
 .programme__discussion .programme__type{color:#9A6415;}
 .programme__note{font-size:.82rem;color:var(--muted);margin-top:1rem;}
+
+.programme__abstract{margin-top:.75rem;border-top:1px solid var(--signal-line);padding-top:.65rem;}
+.programme__abstract summary{display:inline-flex;align-items:center;gap:.45rem;color:var(--signal-ink);font-size:.86rem;font-weight:600;cursor:pointer;list-style:none;}
+.programme__abstract summary::-webkit-details-marker{display:none;}
+.programme__abstract summary::before{content:"+";display:inline-grid;place-items:center;width:1.25rem;height:1.25rem;border:1px solid var(--signal-line);border-radius:50%;font-family:var(--font-mono);font-size:.9rem;line-height:1;}
+.programme__abstract[open] summary::before{content:"−";}
+.programme__abstract .abstract__body{margin-top:.7rem;padding:.9rem 1rem;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:.9rem;line-height:1.65;}
+.programme__abstract .abstract__body p+p{margin-top:.7rem;}
+
 @media(max-width:620px){.programme__item,.programme__break{grid-template-columns:1fr;gap:.35rem;}.programme__item{padding:.9rem 0;}.programme__meta{display:grid;}.programme__meta span{justify-content:flex-start;}}
 
 </style>
@@ -536,7 +545,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:2.5px solid var(
       <p>Experts from academia and industry sharing perspectives on federated and high-performance scientific computing.</p>
     </div>
     <div class="speaker-grid">
-      <div class="speaker reveal"><div class="avatar">PV</div><div><div class="speaker__name">Prabhakar Venkata</div><div class="speaker__role">Chief Research Scientist</div><div class="speaker__org">Department of Electronic Systems Engineering, Indian Institute of Science, Bangalore, India</div></div></div>
+      <div class="speaker reveal"><div class="avatar">TV</div><div><div class="speaker__name">T. V. Prabhakar</div><div class="speaker__role">Chief Research Scientist</div><div class="speaker__org">Department of Electronic Systems Engineering, Indian Institute of Science, Bangalore, India</div></div></div>
       <div class="speaker reveal"><div class="avatar">NC</div><div><div class="speaker__name">Nilotpal Chakraborty</div><div class="speaker__role">Assistant Professor</div><div class="speaker__org">Department of Computer Science and Engineering, Indian Institute of Information Technology Guwahati, India</div></div></div>
     </div>
   </div>
@@ -569,8 +578,17 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:2.5px solid var(
         <time>14:00–14:45</time>
         <div>
           <span class="programme__type">Keynote 1 · 45 minutes</span>
-          <h4>Federated Learning - exact topic to be announced</h4>
-          <p class="programme__speaker">Prabhakar Venkata, Chief Research Scientist, Department of Electronic Systems Engineering, Indian Institute of Science, Bangalore, India</p>
+          <h4>A Federated Approach to Surgical AI</h4>
+          <p class="programme__speaker">T. V. Prabhakar, Chief Research Scientist, Department of Electronic Systems Engineering, Indian Institute of Science, Bangalore, India</p>
+          <details class="programme__abstract">
+            <summary>View abstract</summary>
+            <div class="abstract__body">
+              <p>In robotic surgery, force feedback from skin, fat, and internal tissue can vary from patient to patient and across different anatomical regions within the same patient. Tissue stiffness, puncture resistance, and tear strength can vary based on age; anatomical location and cutting angle; prior trauma and pathological conditions; body composition and hydration; and gender and hormonal differences. No single hospital can see every combination, and strict privacy laws forbid pooling raw patient surgical data outside the surgical room.</p>
+              <p>Federated learning approaches are ideally suited when applied to surgical AI. Instead of locking the robot to fixed force limits, sensors on the instrument tips measure live tool-tissue interaction and dynamically scale the haptic feedback sent to the surgeon's hands, letting the operator intuitively feel when tissue is unusually fragile or fibrotic. Hospitals can directly apply adaptive force-control algorithms on the patient and locally train a model. This model can then update the server's global model.</p>
+              <p>In this talk, we extend this basic idea to digital twin-based remote robotic surgery. Our skin models run inside digital twins of a robotic system with a goal to delink the patient side from the surgeon side and thus overcome network issues such as latency and packet loss. We create a generic skin component using a mesh of tetrahedrons and apply it to commercially available synthetic suture pads. Hospitals may now use this skin component to train their models with real patient data and provide their local models for global aggregation.</p>
+              <p>Our experimental results with a scalpel end effector are encouraging and provide a first step towards this exciting area of surgical AI and federated aggregation to create a cross-demographic generalisation and a strong baseline prior.</p>
+            </div>
+          </details>
         </div>
       </div>
       <div class="programme__item">
@@ -616,8 +634,17 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:2.5px solid var(
         <time>16:00–16:45</time>
         <div>
           <span class="programme__type">Keynote 2 · 45 minutes</span>
-          <h4>Emerging Trends in High-Performance and Distributed Computing - exact topic to be announced</h4>
+          <h4>Privacy-Preserving Non-Intrusive Load Monitoring via Federated Learning with an Attention-Enhanced PSPNet</h4>
           <p class="programme__speaker">Nilotpal Chakraborty, Assistant Professor, Department of Computer Science and Engineering, Indian Institute of Information Technology Guwahati, India</p>
+          <details class="programme__abstract">
+            <summary>View abstract</summary>
+            <div class="abstract__body">
+              <p>Non-Intrusive Load Monitoring (NILM) estimates the power consumed by individual appliances from aggregate household measurements alone, but conventional centralized NILM requires collecting raw user data, raising serious privacy and security concerns. We present a privacy-preserving federated learning approach that lets multiple households jointly train a shared NILM model without ever exchanging raw energy consumption data.</p>
+              <p>Our backbone is an Attention-Enhanced Pyramid Scene Parsing Network (APSPNet), which combines temporal pyramid pooling with self-attention to capture appliance activation patterns across multiple time scales. We evaluate three federated optimization algorithms—FedAvg, FedProx, and FedSGD—and find that FedAvg converges best and delivers the strongest disaggregation performance.</p>
+              <p>To further protect clients, we layer Gaussian-noise-based privacy mechanisms (GDP and LDP) on top of federated training: GDP preserves accuracy well, while LDP provides stronger client-side privacy at a slight cost in performance. Together, these mechanisms ensure that sensitive user information cannot be recovered from exchanged model updates.</p>
+              <p>We conclude by discussing convergence behavior and disaggregation efficiency across the three algorithms, and the trade-off between privacy guarantees and NILM accuracy.</p>
+            </div>
+          </details>
         </div>
       </div>
       <div class="programme__item">
@@ -654,7 +681,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:2.5px solid var(
       </div>
     </div>
 
-    <p class="programme__note">Note: Keynote speaker details will be updated once confirmed.</p>
+    
   </div>
 </section>
 
